@@ -1,10 +1,10 @@
-Log
+LogWriter
 
 using System.IO;
 using System.Reflection;
 
 
-   public class LogWriter
+public class LogWriter
 {
     private string m_exePath = string.Empty;
     public LogWriter(string logMessage)
