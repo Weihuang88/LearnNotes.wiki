@@ -1,44 +1,167 @@
-LogWriter
-
-using System.IO;
-using System.Reflection;
-
-
-public class LogWriter
-{
-    private string m_exePath = string.Empty;
-    public LogWriter(string logMessage)
-    {
-        LogWrite(logMessage);
-    }
-    public void LogWrite(string logMessage)
-    {
-        m_exePath = Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location);
-        try
+public ActionResult Index()
         {
-            using (StreamWriter w = File.AppendText(m_exePath + "\\" + "log.txt"))
+            var vm = new TranViewModel();
+
+            return View(vm);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult Index([Bind()] TranViewModel tran)
+        {
+            if (ModelState.IsValid)
             {
-                Log(logMessage, w);
+                return View(tran);
             }
+            return View(tran);
         }
-        catch (Exception ex)
-        {
-        }
-    }
 
-    public void Log(string logMessage, TextWriter txtWriter)
-    {
-        try
-        {
-            txtWriter.Write("\r\nLog Entry : ");
-            txtWriter.WriteLine("{0} {1}", DateTime.Now.ToLongTimeString(),
-                DateTime.Now.ToLongDateString());
-            txtWriter.WriteLine("  :");
-            txtWriter.WriteLine("  :{0}", logMessage);
-            txtWriter.WriteLine("-------------------------------");
+
+
+@model TestMVC.Models.TranViewModel
+
+@using (Html.BeginForm(null, null, FormMethod.Post, new { id = "myform" }))
+{
+    @Html.AntiForgeryToken()
+    <div class="form-horizontal">
+        <h4>Tran</h4>
+        <hr />
+        @Html.ValidationSummary(true)
+        <div class="form-group">
+            @Html.LabelFor(model => model.ID, new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.ID)
+                @Html.ValidationMessageFor(model => model.ID)
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.TranName, new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.TranName)
+                @Html.ValidationMessageFor(model => model.TranName)
+            </div>
+        </div>
+        <div class="form-group">
+            <div class="col-md-offset-2 col-md-10">
+                <input type="submit" value="Save" onclick="" class="btn btn-default" />
+            </div>
+        </div>
+    </div>
+}
+
+
+@model TestMVC.Models.TranViewModel
+@{
+    ViewBag.Title = "Home Page";
+}
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="modal fade" id="myModal">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                            <h4 class="modal-title">Modal title</h4>
+                        </div>
+                        <div class="modal-body">
+                            @{
+                                Html.RenderPartial("_Dlg", Model);
+                            }
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                            <button id="Save" type="button" class="btn btn-primary">Save changes</button>
+                        </div>
+                    </div><!-- /.modal-content -->
+                </div><!-- /.modal-dialog -->
+            </div><!-- /.modal -->
+    </div>
+</div>
+
+
+@section Scripts {
+<script>
+
+    $(document).ready(function () {
+        $('#myModal').modal({
+            show: 'false'
+        });
+    });
+
+    $('#Save').click(function (ev) {
+
+        alert('test5');
+
+        $form = $('#myform');
+
+        if ($form.valid()) {
+            alert('valid');
         }
-        catch (Exception ex)
-        {
+        else {
+            alert('invalid');
         }
-    }
+
+        ev.preventDefault();
+    });
+
+    $('#myform').on('submit', function (ev) {
+        alert('test');
+
+        $form = $('#myform');
+
+        if ($form.valid()) {
+            alert('valid');
+        }
+        else {
+            alert('invalid');
+        }
+
+        ev.preventDefault();
+    });
+
+</script>
+
+}
+
+@model TestMVC.Models.TranViewModel
+@{
+    ViewBag.Title = "Tran Page";
+}
+
+<div class="row">
+    <div class="col-md-12">
+        @{
+            Html.RenderPartial("_Dlg", Model);
+        }
+    </div>
+</div>
+
+@section Scripts {
+<script>
+    //$('#myform').submit(function () {
+    //    alert('test');
+
+    //    if ($(this).valid()) {
+    //        alert('test');
+    //    }
+    //});
+
+    $('#myform').on('submit', function (ev) {       
+        alert('test');
+
+        $form = $('#myform');
+
+        if ($form.valid()) {
+            alert('valid');
+        }
+        else {
+            alert('invalid');
+        }
+
+        ev.preventDefault();
+    });
+
+</script>
 }
